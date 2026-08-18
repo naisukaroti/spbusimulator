@@ -9,9 +9,12 @@
     >
 
     <title>SPBU 27 - Pixel City</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
 <div id="game">
 
     <canvas id="canvas"></canvas>
@@ -35,6 +38,662 @@
 
         </div>
 
+
+        <div class="time">
+
+            <span id="weatherIcon">☀</span>
+
+            <b id="clock">
+                07:30
+            </b>
+
+            <small id="day">
+                HARI 1
+            </small>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MONEY HUD
+    ========================== -->
+
+    <section class="moneyPanel">
+
+        <div>
+
+            <small>
+                SALDO
+            </small>
+
+            <strong id="money">
+                Rp 8.500.000
+            </strong>
+
+        </div>
+
+
+        <div class="profit">
+
+            <small>
+                PROFIT HARI INI
+            </small>
+
+            <strong id="profit">
+                +Rp 0
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         STATUS HUD
+    ========================== -->
+
+    <section class="statusPanel">
+
+        <div>
+
+            <span class="dot green"></span>
+
+            <small>
+                SPBU
+            </small>
+
+            <b>
+                BUKA
+            </b>
+
+        </div>
+
+
+        <div>
+
+            <small>
+                PELANGGAN
+            </small>
+
+            <b id="customers">
+                0
+            </b>
+
+        </div>
+
+
+        <div>
+
+            <small>
+                LEVEL
+            </small>
+
+            <b id="level">
+                1
+            </b>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GAME CONTROL PANEL
+    ========================== -->
+
+    <section id="panel">
+
+
+        <!-- =====================
+             FUEL PAGE
+        ====================== -->
+
+        <div
+            class="page"
+            id="fuelPage"
+        >
+
+            <div class="pageTitle">
+
+                <div>
+
+                    <small>
+                        MANAJEMEN
+                    </small>
+
+                    <h2>
+                        Stok & Harga BBM
+                    </h2>
+
+                </div>
+
+                <span>
+                    ⛽
+                </span>
+
+            </div>
+
+
+            <div class="fuelCard">
+
+                <div class="fuelTop">
+
+                    <div class="fuelName">
+
+                        <span class="fuelBadge red"></span>
+
+                        <div>
+
+                            <b>
+                                Pertalite
+                            </b>
+
+                            <small>
+                                RON 90
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <strong id="fuelStock">
+                        1.840 L
+                    </strong>
+
+                </div>
+
+
+                <div class="bar">
+
+                    <div
+                        id="fuelBar"
+                    ></div>
+
+                </div>
+
+
+                <div class="priceRow">
+
+                    <div>
+
+                        <small>
+                            MODAL
+                        </small>
+
+                        <b>
+                            Rp 10.000/L
+                        </b>
+
+                    </div>
+
+
+                    <div class="sellPrice">
+
+                        <small>
+                            HARGA JUAL
+                        </small>
+
+                        <div class="priceControl">
+
+                            <button id="minus">
+                                −
+                            </button>
+
+                            <strong id="sellPrice">
+                                Rp 10.500
+                            </strong>
+
+                            <button id="plus">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="fuelCard">
+
+                <div class="fuelTop">
+
+                    <div class="fuelName">
+
+                        <span class="fuelBadge blue"></span>
+
+                        <div>
+
+                            <b>
+                                Pertamax
+                            </b>
+
+                            <small>
+                                RON 92
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        960 L
+                    </strong>
+
+                </div>
+
+
+                <div class="bar">
+
+                    <div
+                        class="blueBar"
+                        style="width:52%"
+                    ></div>
+
+                </div>
+
+
+                <div class="priceRow">
+
+                    <div>
+
+                        <small>
+                            MODAL
+                        </small>
+
+                        <b>
+                            Rp 12.000/L
+                        </b>
+
+                    </div>
+
+
+                    <div class="sellPrice">
+
+                        <small>
+                            HARGA JUAL
+                        </small>
+
+                        <strong>
+                            Rp 12.500/L
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="buyStock"
+                class="mainButton"
+            >
+                + BELI STOK BBM
+            </button>
+
+        </div>
+
+
+        <!-- =====================
+             FINANCE
+        ====================== -->
+
+        <div
+            class="page hidden"
+            id="financePage"
+        >
+
+            <div class="pageTitle">
+
+                <div>
+
+                    <small>
+                        LAPORAN
+                    </small>
+
+                    <h2>
+                        Keuangan
+                    </h2>
+
+                </div>
+
+                <span>
+                    💰
+                </span>
+
+            </div>
+
+
+            <div class="financeGrid">
+
+                <div class="statCard">
+
+                    <small>
+                        OMZET HARI INI
+                    </small>
+
+                    <strong id="revenue">
+                        Rp 0
+                    </strong>
+
+                </div>
+
+
+                <div class="statCard">
+
+                    <small>
+                        MODAL TERPAKAI
+                    </small>
+
+                    <strong id="cost">
+                        Rp 0
+                    </strong>
+
+                </div>
+
+
+                <div class="statCard wide">
+
+                    <small>
+                        KEUNTUNGAN BERSIH
+                    </small>
+
+                    <strong
+                        class="greenText"
+                        id="netProfit"
+                    >
+                        Rp 0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="transaction">
+
+                <small>
+                    TRANSAKSI TERBARU
+                </small>
+
+                <div id="transactions">
+
+                    <p>
+                        Belum ada transaksi.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================
+             UPGRADE
+        ====================== -->
+
+        <div
+            class="page hidden"
+            id="upgradePage"
+        >
+
+            <div class="pageTitle">
+
+                <div>
+
+                    <small>
+                        PENGEMBANGAN
+                    </small>
+
+                    <h2>
+                        Upgrade SPBU
+                    </h2>
+
+                </div>
+
+                <span>
+                    🏗
+                </span>
+
+            </div>
+
+
+            <div class="upgradeCard">
+
+                <div class="upgradeIcon">
+                    ⛽
+                </div>
+
+                <div class="upgradeInfo">
+
+                    <b>
+                        Tambah Pompa
+                    </b>
+
+                    <small>
+                        Kapasitas pelanggan meningkat.
+                    </small>
+
+                    <strong>
+                        Rp 2.500.000
+                    </strong>
+
+                </div>
+
+                <button
+                    class="upgradeButton"
+                    id="upgradePump"
+                >
+                    UPGRADE
+                </button>
+
+            </div>
+
+
+            <div class="upgradeCard">
+
+                <div class="upgradeIcon">
+                    🏪
+                </div>
+
+                <div class="upgradeInfo">
+
+                    <b>
+                        Minimarket
+                    </b>
+
+                    <small>
+                        Tambahkan sumber pendapatan baru.
+                    </small>
+
+                    <strong>
+                        Rp 5.000.000
+                    </strong>
+
+                </div>
+
+                <button
+                    class="upgradeButton"
+                    id="upgradeShop"
+                >
+                    BELI
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================
+             STATS
+        ====================== -->
+
+        <div
+            class="page hidden"
+            id="statsPage"
+        >
+
+            <div class="pageTitle">
+
+                <div>
+
+                    <small>
+                        PERFORMA
+                    </small>
+
+                    <h2>
+                        Statistik SPBU
+                    </h2>
+
+                </div>
+
+                <span>
+                    📊
+                </span>
+
+            </div>
+
+
+            <div class="bigStats">
+
+                <div>
+
+                    <small>
+                        TOTAL PELANGGAN
+                    </small>
+
+                    <strong id="totalCustomers">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        TOTAL PENJUALAN
+                    </small>
+
+                    <strong id="totalSales">
+                        0 L
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        LEVEL SPBU
+                    </small>
+
+                    <strong id="stationLevel">
+                        1
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         BOTTOM MENU
+    ========================== -->
+
+    <nav class="menu">
+
+        <button
+            class="menuBtn active"
+            data-page="fuel"
+        >
+
+            <span>
+                ⛽
+            </span>
+
+            BBM
+
+        </button>
+
+
+        <button
+            class="menuBtn"
+            data-page="finance"
+        >
+
+            <span>
+                💰
+            </span>
+
+            UANG
+
+        </button>
+
+
+        <button
+            class="menuBtn"
+            data-page="upgrade"
+        >
+
+            <span>
+                🏗
+            </span>
+
+            UPGRADE
+
+        </button>
+
+
+        <button
+            class="menuBtn"
+            data-page="stats"
+        >
+
+            <span>
+                📊
+            </span>
+
+            STATS
+
+        </button>
+
+    </nav>
+
+
+    <!-- =========================
+         NOTIFICATION
+    ========================== -->
+
+    <div id="notification">
+
+        <strong>
+            TRANSAKSI
+        </strong>
+
+        <small>
+            +Rp 125.000
+        </small>
+
+    </div>
+
+</div>
+
+
+<script src="game.js"></script>
+
+</body>
+    </html>
 
         <div class="time">
 
