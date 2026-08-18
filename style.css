@@ -1,0 +1,2202 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background:
+        #101418;
+
+    font-family:
+        monospace;
+}
+
+body {
+
+    touch-action:
+        manipulation;
+}
+
+
+button {
+
+    font-family:
+        monospace;
+
+    cursor:
+        pointer;
+}
+
+
+#game {
+
+    width: 100vw;
+    height: 100vh;
+
+    position:
+        relative;
+
+    overflow:
+        hidden;
+
+    background:
+        #4e7045;
+}
+
+
+canvas {
+
+    position:
+        absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    image-rendering:
+        pixelated;
+
+    z-index:
+        1;
+}
+
+
+/* =========================================
+   TOP BAR
+========================================= */
+
+.topbar {
+
+    position:
+        absolute;
+
+    top: 8px;
+    left: 8px;
+    right: 8px;
+
+    height:
+        48px;
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    z-index:
+        8;
+
+    pointer-events:
+        none;
+}
+
+
+.brand {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    background:
+        rgba(13,17,19,.88);
+
+    border:
+        2px solid #50575a;
+
+    padding:
+        5px 8px;
+
+    box-shadow:
+        3px 3px 0 rgba(0,0,0,.45);
+}
+
+
+.brandIcon {
+
+    width:
+        31px;
+
+    height:
+        31px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    background:
+        #e2b52d;
+
+    margin-right:
+        7px;
+
+    font-size:
+        16px;
+}
+
+
+.brand strong {
+
+    display:
+        block;
+
+    color:
+        #fff;
+
+    font-size:
+        11px;
+}
+
+
+.brand small {
+
+    color:
+        #939a9a;
+
+    font-size:
+        6px;
+}
+
+
+.time {
+
+    text-align:
+        right;
+
+    background:
+        rgba(13,17,19,.88);
+
+    border:
+        2px solid #50575a;
+
+    padding:
+        5px 8px;
+
+    box-shadow:
+        3px 3px 0 rgba(0,0,0,.45);
+}
+
+
+.time span {
+
+    color:
+        #f3c34b;
+
+    margin-right:
+        3px;
+}
+
+
+.time b {
+
+    color:
+        white;
+
+    font-size:
+        10px;
+}
+
+
+.time small {
+
+    display:
+        block;
+
+    color:
+        #858c8e;
+
+    font-size:
+        6px;
+}
+
+
+/* =========================================
+   MONEY
+========================================= */
+
+.moneyPanel {
+
+    position:
+        absolute;
+
+    top:
+        64px;
+
+    left:
+        8px;
+
+    right:
+        8px;
+
+    display:
+        flex;
+
+    gap:
+        6px;
+
+    z-index:
+        8;
+
+    pointer-events:
+        none;
+}
+
+
+.moneyPanel > div {
+
+    flex:
+        1;
+
+    background:
+        rgba(13,17,19,.82);
+
+    border:
+        1px solid #4d5456;
+
+    padding:
+        6px 8px;
+
+    box-shadow:
+        2px 2px 0 rgba(0,0,0,.35);
+}
+
+
+.moneyPanel small {
+
+    display:
+        block;
+
+    color:
+        #8b9293;
+
+    font-size:
+        6px;
+
+    margin-bottom:
+        2px;
+}
+
+
+.moneyPanel strong {
+
+    color:
+        white;
+
+    font-size:
+        10px;
+}
+
+
+.profit strong {
+
+    color:
+        #61c77d;
+}
+
+
+/* =========================================
+   STATUS
+========================================= */
+
+.statusPanel {
+
+    position:
+        absolute;
+
+    top:
+        111px;
+
+    left:
+        8px;
+
+    right:
+        8px;
+
+    display:
+        flex;
+
+    gap:
+        4px;
+
+    z-index:
+        8;
+
+    pointer-events:
+        none;
+}
+
+
+.statusPanel > div {
+
+    flex:
+        1;
+
+    background:
+        rgba(13,17,19,.72);
+
+    border:
+        1px solid #4a5052;
+
+    padding:
+        4px 6px;
+}
+
+
+.statusPanel small {
+
+    color:
+        #8a9293;
+
+    font-size:
+        5px;
+}
+
+
+.statusPanel b {
+
+    color:
+        #eee;
+
+    font-size:
+        8px;
+
+    margin-left:
+        3px;
+}
+
+
+.dot {
+
+    display:
+        inline-block;
+
+    width:
+        5px;
+
+    height:
+        5px;
+
+    border-radius:
+        50%;
+
+    margin-right:
+        3px;
+}
+
+
+.green {
+
+    background:
+        #53c86e;
+
+    box-shadow:
+        0 0 6px #53c86e;
+}
+
+
+/* =========================================
+   BOTTOM PANEL
+========================================= */
+
+#panel {
+
+    position:
+        absolute;
+
+    left:
+        7px;
+
+    right:
+        7px;
+
+    bottom:
+        68px;
+
+    height:
+        176px;
+
+    z-index:
+        10;
+
+    pointer-events:
+        none;
+}
+
+
+#panel::before {
+
+    content:
+        "";
+
+    position:
+        absolute;
+
+    top:
+        -6px;
+
+    left:
+        50%;
+
+    transform:
+        translateX(-50%);
+
+    width:
+        42px;
+
+    height:
+        4px;
+
+    background:
+        #777d7f;
+
+    z-index:
+        20;
+}
+
+
+.page {
+
+    width:
+        100%;
+
+    height:
+        100%;
+
+    background:
+        rgba(15,19,21,.95);
+
+    border:
+        2px solid #4d5557;
+
+    box-shadow:
+        4px 4px 0 rgba(0,0,0,.55);
+
+    padding:
+        9px;
+
+    overflow-y:
+        auto;
+
+    pointer-events:
+        auto;
+}
+
+
+.hidden {
+    display:
+        none;
+}
+
+
+.page::-webkit-scrollbar {
+    width:
+        4px;
+}
+
+
+.page::-webkit-scrollbar-track {
+
+    background:
+        #15191b;
+}
+
+
+.page::-webkit-scrollbar-thumb {
+
+    background:
+        #555c5e;
+}
+
+
+/* =========================================
+   PAGE TITLE
+========================================= */
+
+.pageTitle {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    margin-bottom:
+        7px;
+
+    border-bottom:
+        1px solid #34393c;
+
+    padding-bottom:
+        5px;
+}
+
+
+.pageTitle small {
+
+    color:
+        #727a7b;
+
+    font-size:
+        5px;
+}
+
+
+.pageTitle h2 {
+
+    color:
+        #eee;
+
+    font-size:
+        11px;
+
+    margin-top:
+        2px;
+}
+
+
+.pageTitle > span {
+
+    font-size:
+        18px;
+}
+
+
+/* =========================================
+   FUEL
+========================================= */
+
+.fuelCard {
+
+    background:
+        #22272a;
+
+    border:
+        1px solid #383e40;
+
+    padding:
+        7px;
+
+    margin-bottom:
+        5px;
+}
+
+
+.fuelTop {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+}
+
+
+.fuelName {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        6px;
+}
+
+
+.fuelBadge {
+
+    width:
+        8px;
+
+    height:
+        21px;
+
+    display:
+        block;
+}
+
+
+.fuelBadge.red {
+    background:
+        #db5044;
+}
+
+
+.fuelBadge.blue {
+    background:
+        #4b87b8;
+}
+
+
+.fuelName b {
+
+    display:
+        block;
+
+    color:
+        white;
+
+    font-size:
+        8px;
+}
+
+
+.fuelName small {
+
+    color:
+        #737b7d;
+
+    font-size:
+        5px;
+}
+
+
+.fuelTop > strong {
+
+    color:
+        #eee;
+
+    font-size:
+        8px;
+}
+
+
+.bar {
+
+    width:
+        100%;
+
+    height:
+        5px;
+
+    background:
+        #141719;
+
+    margin:
+        5px 0;
+}
+
+
+#fuelBar {
+
+    height:
+        100%;
+
+    width:
+        74%;
+
+    background:
+        #d94e42;
+}
+
+
+.blueBar {
+
+    height:
+        100%;
+
+    background:
+        #4b87b8;
+}
+
+
+.priceRow {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    color:
+        #777;
+
+    font-size:
+        6px;
+}
+
+
+.priceRow small {
+
+    display:
+        block;
+
+    color:
+        #666d6f;
+
+    font-size:
+        5px;
+
+    margin-bottom:
+        2px;
+}
+
+
+.priceRow b,
+.priceRow strong {
+
+    color:
+        #ddd;
+
+    font-size:
+        7px;
+}
+
+
+.sellPrice {
+
+    text-align:
+        right;
+}
+
+
+.priceControl {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        3px;
+}
+
+
+.priceControl button {
+
+    width:
+        19px;
+
+    height:
+        18px;
+
+    border:
+        1px solid #555;
+
+    background:
+        #30363a;
+
+    color:
+        white;
+
+    font-size:
+        12px;
+}
+
+
+.priceControl strong {
+
+    min-width:
+        62px;
+
+    text-align:
+        center;
+
+    color:
+        #f2bf3c;
+}
+
+
+.mainButton {
+
+    width:
+        100%;
+
+    padding:
+        8px;
+
+    background:
+        #d9ad2c;
+
+    color:
+        #151515;
+
+    border:
+        2px solid #806718;
+
+    font-size:
+        7px;
+
+    font-weight:
+        bold;
+}
+
+
+/* =========================================
+   FINANCE
+========================================= */
+
+.financeGrid {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:
+        5px;
+}
+
+
+.statCard {
+
+    background:
+        #22272a;
+
+    border:
+        1px solid #383e40;
+
+    padding:
+        7px;
+}
+
+
+.statCard.wide {
+
+    grid-column:
+        span 2;
+}
+
+
+.statCard small {
+
+    display:
+        block;
+
+    color:
+        #737b7d;
+
+    font-size:
+        5px;
+
+    margin-bottom:
+        4px;
+}
+
+
+.statCard strong {
+
+    color:
+        white;
+
+    font-size:
+        9px;
+}
+
+
+.greenText {
+
+    color:
+        #61c77d !important;
+}
+
+
+.transaction {
+
+    margin-top:
+        7px;
+
+    color:
+        #777;
+
+    font-size:
+        6px;
+}
+
+
+.transaction > small {
+
+    color:
+        #777;
+
+    font-size:
+        5px;
+}
+
+
+#transactions {
+
+    margin-top:
+        4px;
+}
+
+
+.transaction p {
+
+    padding:
+        6px;
+
+    background:
+        #22272a;
+
+    border:
+        1px solid #353a3d;
+
+    color:
+        #92999a;
+}
+
+
+/* =========================================
+   UPGRADE
+========================================= */
+
+.upgradeCard {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        7px;
+
+    padding:
+        7px;
+
+    margin-bottom:
+        5px;
+
+    background:
+        #22272a;
+
+    border:
+        1px solid #393e40;
+}
+
+
+.upgradeIcon {
+
+    width:
+        32px;
+
+    height:
+        32px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    background:
+        #30363a;
+
+    font-size:
+        16px;
+}
+
+
+.upgradeInfo {
+
+    flex:
+        1;
+}
+
+
+.upgradeInfo b {
+
+    display:
+        block;
+
+    color:
+        white;
+
+    font-size:
+        8px;
+}
+
+
+.upgradeInfo small {
+
+    display:
+        block;
+
+    color:
+        #747c7d;
+
+    font-size:
+        5px;
+
+    margin:
+        2px 0;
+}
+
+
+.upgradeInfo strong {
+
+    color:
+        #e5b634;
+
+    font-size:
+        7px;
+}
+
+
+.upgradeButton {
+
+    background:
+        #d8ad2d;
+
+    color:
+        #171717;
+
+    border:
+        2px solid #806618;
+
+    padding:
+        6px;
+
+    font-size:
+        5px;
+
+    font-weight:
+        bold;
+}
+
+
+/* =========================================
+   STATS
+========================================= */
+
+.bigStats {
+
+    display:
+        grid;
+
+    gap:
+        5px;
+}
+
+
+.bigStats > div {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    align-items:
+        center;
+
+    padding:
+        9px;
+
+    background:
+        #22272a;
+
+    border:
+        1px solid #393e40;
+}
+
+
+.bigStats small {
+
+    color:
+        #777f80;
+
+    font-size:
+        6px;
+}
+
+
+.bigStats strong {
+
+    color:
+        white;
+
+    font-size:
+        10px;
+}
+
+
+/* =========================================
+   BOTTOM MENU
+========================================= */
+
+.menu {
+
+    position:
+        absolute;
+
+    bottom:
+        0;
+
+    left:
+        0;
+
+    right:
+        0;
+
+    height:
+        64px;
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    background:
+        #171a1d;
+
+    border-top:
+        3px solid #3d4245;
+
+    z-index:
+        20;
+}
+
+
+.menuBtn {
+
+    border:
+        none;
+
+    border-right:
+        1px solid #303438;
+
+    background:
+        #171a1d;
+
+    color:
+        #777e80;
+
+    font-size:
+        7px;
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    justify-content:
+        center;
+
+    align-items:
+        center;
+
+    gap:
+        3px;
+}
+
+
+.menuBtn span {
+
+    font-size:
+        16px;
+
+    filter:
+        grayscale(.7);
+}
+
+
+.menuBtn.active {
+
+    background:
+        #24292c;
+
+    color:
+        #f1bd3c;
+}
+
+
+.menuBtn.active span {
+
+    filter:
+        grayscale(0);
+}
+
+
+/* =========================================
+   NOTIFICATION
+========================================= */
+
+#notification {
+
+    position:
+        absolute;
+
+    top:
+        170px;
+
+    left:
+        50%;
+
+    transform:
+        translateX(-50%) translateY(-15px);
+
+    opacity:
+        0;
+
+    background:
+        #202528;
+
+    border:
+        2px solid #4b5557;
+
+    box-shadow:
+        4px 4px 0 rgba(0,0,0,.5);
+
+    padding:
+        7px 12px;
+
+    z-index:
+        50;
+
+    text-align:
+        center;
+
+    transition:
+        .25s ease;
+
+    pointer-events:
+        none;
+}
+
+
+#notification.show {
+
+    opacity:
+        1;
+
+    transform:
+        translateX(-50%) translateY(0);
+}
+
+
+#notification strong {
+
+    display:
+        block;
+
+    color:
+        #62c77b;
+
+    font-size:
+        7px;
+}
+
+
+#notification small {
+
+    color:
+        #aaa;
+
+    font-size:
+        6px;
+}
+
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media (min-width: 500px) {
+
+    #game {
+
+        width:
+            430px;
+
+        margin:
+            auto;
+
+        box-shadow:
+            0 0 50px #000;
+    }
+
+}
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MONEY HUD
+    ========================== -->
+
+    <section class="moneyPanel">
+
+        <div>
+
+            <small>
+                SALDO
+            </small>
+
+            <strong id="money">
+                Rp 8.500.000
+            </strong>
+
+        </div>
+
+
+        <div class="profit">
+
+            <small>
+                PROFIT HARI INI
+            </small>
+
+            <strong id="profit">
+                +Rp 0
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         STATUS HUD
+    ========================== -->
+
+    <section class="statusPanel">
+
+        <div>
+
+            <span class="dot green"></span>
+
+            <small>
+                SPBU
+            </small>
+
+            <b>
+                BUKA
+            </b>
+
+        </div>
+
+
+        <div>
+
+            <small>
+                PELANGGAN
+            </small>
+
+            <b id="customers">
+                0
+            </b>
+
+        </div>
+
+
+        <div>
+
+            <small>
+                LEVEL
+            </small>
+
+            <b id="level">
+                1
+            </b>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GAME CONTROL PANEL
+    ========================== -->
+
+    <section id="panel">
+
+
+        <!-- =====================
+             FUEL PAGE
+        ====================== -->
+
+        <div
+            class="page"
+            id="fuelPage"
+        >
+
+            <div class="pageTitle">
+
+                <div>
+
+                    <small>
+                        MANAJEMEN
+                    </small>
+
+                    <h2>
+                        Stok & Harga BBM
+                    </h2>
+
+                </div>
+
+                <span>
+                    ⛽
+                </span>
+
+            </div>
+
+
+            <div class="fuelCard">
+
+                <div class="fuelTop">
+
+                    <div class="fuelName">
+
+                        <span class="fuelBadge red"></span>
+
+                        <div>
+
+                            <b>
+                                Pertalite
+                            </b>
+
+                            <small>
+                                RON 90
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <strong id="fuelStock">
+                        1.840 L
+                    </strong>
+
+                </div>
+
+
+                <div class="bar">
+
+                    <div
+                        id="fuelBar"
+                    ></div>
+
+                </div>
+
+
+                <div class="priceRow">
+
+                    <div>
+
+                        <small>
+                            MODAL
+                        </small>
+
+                        <b>
+                            Rp 10.000/L
+                        </b>
+
+                    </div>
+
+
+                    <div class="sellPrice">
+
+                        <small>
+                            HARGA JUAL
+                        </small>
+
+                        <div class="priceControl">
+
+                            <button id="minus">
+                                −
+                            </button>
+
+                            <strong id="sellPrice">
+                                Rp 10.500
+                            </strong>
+
+                            <button id="plus">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="fuelCard">
+
+                <div class="fuelTop">
+
+                    <div class="fuelName">
+
+                        <span class="fuelBadge blue"></span>
+
+                        <div>
+
+                            <b>
+                                Pertamax
+                            </b>
+
+                            <small>
+                                RON 92
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        960 L
+                    </strong>
+
+                </div>
+
+
+                <div class="bar">
+
+                    <div
+                        class="blueBar"
+                        style="width:52%"
+                    ></div>
+
+                </div>
+
+
+                <div class="priceRow">
+
+                    <div>
+
+                        <small>
+                            MODAL
+                        </small>
+
+                        <b>
+                            Rp 12.000/L
+                        </b>
+
+                    </div>
+
+
+                    <div class="sellPrice">
+
+                        <small>
+                            HARGA JUAL
+                        </small>
+
+                        <strong>
+                            Rp 12.500/L
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                id="buyStock"
+                class="mainButton"
+            >
+                + BELI STOK BBM
+            </button>
+
+        </div>
+
+
+        <!-- =====================
+             FINANCE
+        ====================== -->
+
+        <div
+            class="page hidden"
+            id="financePage"
+        >
+
+            <div class="pageTitle">
+
+                <div>
+
+                    <small>
+                        LAPORAN
+                    </small>
+
+                    <h2>
+                        Keuangan
+                    </h2>
+
+                </div>
+
+                <span>
+                    💰
+                </span>
+
+            </div>
+
+
+            <div class="financeGrid">
+
+                <div class="statCard">
+
+                    <small>
+                        OMZET HARI INI
+                    </small>
+
+                    <strong id="revenue">
+                        Rp 0
+                    </strong>
+
+                </div>
+
+
+                <div class="statCard">
+
+                    <small>
+                        MODAL TERPAKAI
+                    </small>
+
+                    <strong id="cost">
+                        Rp 0
+                    </strong>
+
+                </div>
+
+
+                <div class="statCard wide">
+
+                    <small>
+                        KEUNTUNGAN BERSIH
+                    </small>
+
+                    <strong
+                        class="greenText"
+                        id="netProfit"
+                    >
+                        Rp 0
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="transaction">
+
+                <small>
+                    TRANSAKSI TERBARU
+                </small>
+
+                <div id="transactions">
+
+                    <p>
+                        Belum ada transaksi.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================
+             UPGRADE
+        ====================== -->
+
+        <div
+            class="page hidden"
+            id="upgradePage"
+        >
+
+            <div class="pageTitle">
+
+                <div>
+
+                    <small>
+                        PENGEMBANGAN
+                    </small>
+
+                    <h2>
+                        Upgrade SPBU
+                    </h2>
+
+                </div>
+
+                <span>
+                    🏗
+                </span>
+
+            </div>
+
+
+            <div class="upgradeCard">
+
+                <div class="upgradeIcon">
+                    ⛽
+                </div>
+
+                <div class="upgradeInfo">
+
+                    <b>
+                        Tambah Pompa
+                    </b>
+
+                    <small>
+                        Kapasitas pelanggan meningkat.
+                    </small>
+
+                    <strong>
+                        Rp 2.500.000
+                    </strong>
+
+                </div>
+
+                <button
+                    class="upgradeButton"
+                    id="upgradePump"
+                >
+                    UPGRADE
+                </button>
+
+            </div>
+
+
+            <div class="upgradeCard">
+
+                <div class="upgradeIcon">
+                    🏪
+                </div>
+
+                <div class="upgradeInfo">
+
+                    <b>
+                        Minimarket
+                    </b>
+
+                    <small>
+                        Tambahkan sumber pendapatan baru.
+                    </small>
+
+                    <strong>
+                        Rp 5.000.000
+                    </strong>
+
+                </div>
+
+                <button
+                    class="upgradeButton"
+                    id="upgradeShop"
+                >
+                    BELI
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================
+             STATS
+        ====================== -->
+
+        <div
+            class="page hidden"
+            id="statsPage"
+        >
+
+            <div class="pageTitle">
+
+                <div>
+
+                    <small>
+                        PERFORMA
+                    </small>
+
+                    <h2>
+                        Statistik SPBU
+                    </h2>
+
+                </div>
+
+                <span>
+                    📊
+                </span>
+
+            </div>
+
+
+            <div class="bigStats">
+
+                <div>
+
+                    <small>
+                        TOTAL PELANGGAN
+                    </small>
+
+                    <strong id="totalCustomers">
+                        0
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        TOTAL PENJUALAN
+                    </small>
+
+                    <strong id="totalSales">
+                        0 L
+                    </strong>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        LEVEL SPBU
+                    </small>
+
+                    <strong id="stationLevel">
+                        1
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         BOTTOM MENU
+    ========================== -->
+
+    <nav class="menu">
+
+        <button
+            class="menuBtn active"
+            data-page="fuel"
+        >
+
+            <span>
+                ⛽
+            </span>
+
+            BBM
+
+        </button>
+
+
+        <button
+            class="menuBtn"
+            data-page="finance"
+        >
+
+            <span>
+                💰
+            </span>
+
+            UANG
+
+        </button>
+
+
+        <button
+            class="menuBtn"
+            data-page="upgrade"
+        >
+
+            <span>
+                🏗
+            </span>
+
+            UPGRADE
+
+        </button>
+
+
+        <button
+            class="menuBtn"
+            data-page="stats"
+        >
+
+            <span>
+                📊
+            </span>
+
+            STATS
+
+        </button>
+
+    </nav>
+
+
+    <!-- =========================
+         NOTIFICATION
+    ========================== -->
+
+    <div id="notification">
+
+        <strong>
+            TRANSAKSI
+        </strong>
+
+        <small>
+            +Rp 125.000
+        </small>
+
+    </div>
+
+</div>
+
+
+<script src="game.js"></script>
+
+</body>
+</html>
+                HARI 1
+            </small>
+        </div>
+    </header>
+    <!-- =========================
+         MONEY HUD
+    ========================== -->
+    <section class="moneyPanel">
+        <div>
+            <small>
+                SALDO
+            </small>
+            <strong id="money">
+                Rp 8.500.000
+            </strong>
+        </div>
+
+
+        <div class="profit">
+
+            <small>
+                PROFIT HARI INI
+            </small>
+
+            <strong id="profit">
+                +Rp 0
+            </strong>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         STATUS HUD
+    ========================== -->
+
+    <section class="statusPanel">
+
+        <div>
+
+            <span class="dot green"></span>
+
+            <small>
+                SPBU
+            </small>
+
+            <b>
+                BUKA
+            </b>
+
+        </div>
+
+
+        <div>
+
+            <small>
+                PELANGGAN
+            </small>
+
+            <b id="customers">
+                0
+            </b>
+
+        </div>
+
+
+        <div>
+
+            <small>
+                LEVEL
+            </small>
+
+            <b id="level">
+                1
+            </b>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GAME CONTROL PANEL
+    ========================== -->
+
+    <section id="panel">
+
+
+        <!-- =====================
+             FUEL PAGE
+        ====================== -->
+
+        <div
+            class="page"
+            id="fuelPage"
+        >
+
+            <div class="pageTitle">
+
+                <div>
+
+                    <small>
+                        MANAJEMEN
+                    </small>
+
+                    <h2>
+                        Stok & Harga BBM
+                    </h2>
+
+                </div>
+
+                <span>
+                    ⛽
+                </span>
+
+            </div>
+
+
+            <div class="fuelCard">
+
+                <div class="fuelTop">
+
+                    <div class="fuelName">
+
+                        <span class="fuelBadge red"></span>
+
+                        <div>
+
+                            <b>
+                                Pertalite
+                            </b>
+
+                            <small>
+                                RON 90
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <strong id="fuelStock">
+                        1.840 L
+                    </strong>
+
+                </div>
+
+
+                <div class="bar">
+
+                    <div
+                        id="fuelBar"
+                    ></div>
+
+                </div>
+
+
+                <div class="priceRow">
+
+                    <div>
+
+                        <small>
+                            MODAL
+                        </small>
+
+                        <b>
+                            Rp 10.000/L
+                        </b>
+
+                    </div>
+
+
+                    <div class="sellPrice">
+
+                        <small>
+                            HARGA JUAL
+                        </small>
+
+                        <div class="priceControl">
+
+                            <button id="minus">
+                                −
+                            </button>
+
+                            <strong id="sellPrice">
+                                Rp 10.500
+                            </strong>
+
+                            <button id="plus">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="fuelCard">
+
+                <div class="fuelTop">
+
+                    <div class="fuelName">
+
+                        <span class="fuelBadge blue"></span>
+
+                        <div>
+
+                            <b>
+                                Pertamax
+                            </b>
+
+                            <small>
+                                RON 92
+                            </small>
+
+                  
